@@ -192,7 +192,7 @@ flowchart LR
 <br/>
 
 <div align="center">
-  <img width="95%" src="https://github-readme-activity-graph.vercel.app/graph?username=jhonatandev01&theme=tokyo-night&bg_color=1a1b26&hide_border=true&area=true" alt="Activity Graph" />
+  <img width="95%" src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=jhonatandev01&theme=tokyo-night&bg_color=1a1b26&hide_border=true&area=true" alt="Activity Graph" />
 </div>
 
 ---
