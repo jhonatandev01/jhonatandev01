@@ -1,0 +1,53 @@
+<svg width="430" height="168" viewBox="0 0 430 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="430" y2="168" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1a1b26"/>
+      <stop offset="100%" stop-color="#16161e"/>
+    </linearGradient>
+    <linearGradient id="topLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f7768e"/>
+      <stop offset="100%" stop-color="#7aa2f7"/>
+    </linearGradient>
+    <clipPath id="cClip">
+      <rect width="430" height="168" rx="12"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cClip)">
+    <rect width="430" height="168" fill="url(#cardBg)"/>
+    <rect x="0" y="0" width="430" height="3" fill="url(#topLine)"/>
+    <rect x="-80" y="0" width="80" height="3" fill="#ffffff" opacity="0.55">
+      <animate attributeName="x" from="-80" to="440" dur="3.8s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Animated Motif on Right -->
+    
+    <g transform="translate(362, 42)" opacity="0.85">
+      <rect x="8" y="10" width="28" height="28" rx="4" fill="none" stroke="#f7768e" stroke-width="1.6">
+        <animateTransform attributeName="transform" type="rotate" from="0 22 24" to="360 22 24" dur="12s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="13" y="15" width="18" height="18" rx="2" fill="#f7768e" fill-opacity="0.16" stroke="#e0af68" stroke-width="1.2">
+        <animateTransform attributeName="transform" type="rotate" from="360 22 24" to="0 22 24" dur="9s" repeatCount="indefinite"/>
+      </rect>
+      <circle cx="22" cy="24" r="3" fill="#7dcfff"/>
+    </g>
+
+    <!-- Status Badge -->
+    <circle cx="28" cy="28" r="4" fill="#f7768e">
+      <animate attributeName="opacity" values="1;0.35;1" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="40" y="32" fill="#f7768e" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="600">WEB 3D · BATTLE ROYALE</text>
+
+    <!-- Title -->
+    <text x="24" y="64" fill="#c0caf5" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="20" font-weight="700">3D Arena Fighters</text>
+
+    <!-- Description -->
+    <text x="24" y="88" fill="#a9b1d6" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12.5">Browser-based 3D Battle Royale arena with native</text>
+    <text x="24" y="106" fill="#a9b1d6" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12.5">.glb (glTF binary) model loading &amp; live combat.</text>
+
+    <!-- Tech Pills -->
+    <rect x="24" y="124" width="98" height="24" rx="6" fill="#24283b" stroke="#7dcfff" stroke-opacity="0.5"/><text x="35" y="140" fill="#7dcfff" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="600">WebGL / 3D</text><rect x="130" y="124" width="98" height="24" rx="6" fill="#24283b" stroke="#f7768e" stroke-opacity="0.5"/><text x="141" y="140" fill="#f7768e" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="600">GLB / glTF</text><rect x="236" y="124" width="121" height="24" rx="6" fill="#24283b" stroke="#e0af68" stroke-opacity="0.5"/><text x="247" y="140" fill="#e0af68" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="600">Battle Royale</text>
+
+    <rect x="1" y="1" width="428" height="166" rx="11" stroke="#292e42" stroke-width="1.5"/>
+  </g>
+</svg>

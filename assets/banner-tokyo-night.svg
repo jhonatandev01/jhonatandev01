@@ -1,0 +1,233 @@
+<svg width="1200" height="320" viewBox="0 0 1200 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#13141f"/>
+      <stop offset="50%" stop-color="#1a1b26"/>
+      <stop offset="100%" stop-color="#16161e"/>
+    </linearGradient>
+
+    <linearGradient id="neonBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7aa2f7">
+        <animate attributeName="stop-color" values="#7aa2f7;#bb9af7;#7dcfff;#9ece6a;#7aa2f7" dur="6s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="50%" stop-color="#bb9af7">
+        <animate attributeName="stop-color" values="#bb9af7;#7dcfff;#9ece6a;#7aa2f7;#bb9af7" dur="6s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#7dcfff">
+        <animate attributeName="stop-color" values="#7dcfff;#9ece6a;#7aa2f7;#bb9af7;#7dcfff" dur="6s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+
+    <linearGradient id="scanBeam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7aa2f7" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#7aa2f7" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#7aa2f7" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="hubGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#bb9af7" stop-opacity="0.45"/>
+      <stop offset="60%" stop-color="#7aa2f7" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#1a1b26" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="leftGlow" cx="20%" cy="45%" r="45%">
+      <stop offset="0%" stop-color="#7aa2f7" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#1a1b26" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#292e42" stroke-width="1"/>
+    </pattern>
+
+    <clipPath id="cardClip">
+      <rect width="1200" height="320" rx="18"/>
+    </clipPath>
+
+    <filter id="glowFilter" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes floatSlow2 {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; r: 4.5; }
+      50% { opacity: 0.45; r: 6; }
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -48; }
+    }
+    .cursor { animation: blink 1s steps(1) infinite; }
+    .pill1 { animation: floatSlow 4.2s ease-in-out infinite; }
+    .pill2 { animation: floatSlow2 4.8s ease-in-out 0.6s infinite; }
+    .pill3 { animation: floatSlow 4.5s ease-in-out 1.2s infinite; }
+    .flow-edge { stroke-dasharray: 6 6; animation: dashFlow 2.6s linear infinite; }
+    .flow-edge-rev { stroke-dasharray: 5 7; animation: dashFlow 3.2s linear infinite reverse; }
+  </style>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Base Background & Grid -->
+    <rect width="1200" height="320" fill="url(#bg)"/>
+    <rect width="1200" height="320" fill="url(#leftGlow)"/>
+    <rect width="1200" height="320" fill="url(#grid)" opacity="0.55"/>
+
+    <!-- Animated Scanning Light Beam -->
+    <rect x="-260" y="0" width="260" height="320" fill="url(#scanBeam)">
+      <animate attributeName="x" from="-260" to="1240" dur="7s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Animated Top & Bottom Neon Bars -->
+    <rect x="0" y="0" width="1200" height="4" fill="url(#neonBar)"/>
+    <rect x="0" y="317" width="1200" height="3" fill="url(#neonBar)" opacity="0.65"/>
+
+    <!-- Terminal Top Bar -->
+    <circle cx="48" cy="42" r="6" fill="#f7768e"/>
+    <circle cx="70" cy="42" r="6" fill="#e0af68"/>
+    <circle cx="92" cy="42" r="6" fill="#9ece6a"/>
+    <text x="116" y="47" fill="#565f89" font-family="JetBrains Mono, Consolas, monospace" font-size="14">
+      jhonatan@tokyonight:~/engineering-core
+    </text>
+
+    <!-- Live Online Badge (Top Right) -->
+    <rect x="975" y="25" width="182" height="30" rx="15" fill="#1f2335" stroke="#292e42" stroke-width="1.2"/>
+    <circle cx="995" cy="40" r="4.5" fill="#9ece6a" filter="url(#glowFilter)">
+      <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="1010" y="45" fill="#9ece6a" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="600">
+      SYSTEM :: ONLINE
+    </text>
+
+    <!-- Animated Neural Network & Digital Twin Graph (Right Side) -->
+    <g>
+      <!-- Pulsing Radar Rings around Central Hub (965, 165) -->
+      <circle cx="965" cy="165" r="78" fill="url(#hubGlow)"/>
+      <circle cx="965" cy="165" r="18" fill="none" stroke="#7aa2f7" stroke-width="1.4" opacity="0.7">
+        <animate attributeName="r" from="18" to="95" dur="3.6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" from="0.7" to="0" dur="3.6s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="965" cy="165" r="18" fill="none" stroke="#bb9af7" stroke-width="1.2" opacity="0.6">
+        <animate attributeName="r" from="18" to="95" dur="3.6s" begin="1.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" from="0.6" to="0" dur="3.6s" begin="1.8s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- Rotating Orbital Dashed Ring -->
+      <g>
+        <circle cx="965" cy="165" r="64" fill="none" stroke="#414868" stroke-width="1.2" stroke-dasharray="4 8"/>
+        <animateTransform attributeName="transform" type="rotate" from="0 965 165" to="360 965 165" dur="28s" repeatCount="indefinite"/>
+      </g>
+
+      <!-- Connecting Animated Edges -->
+      <path id="e1" d="M 835 105 L 965 165" stroke="#414868" stroke-width="1.6" class="flow-edge"/>
+      <path id="e2" d="M 965 165 L 1110 105" stroke="#414868" stroke-width="1.6" class="flow-edge"/>
+      <path id="e3" d="M 965 165 L 860 255" stroke="#414868" stroke-width="1.6" class="flow-edge-rev"/>
+      <path id="e4" d="M 965 165 L 1095 250" stroke="#414868" stroke-width="1.6" class="flow-edge"/>
+      <path id="e5" d="M 835 105 L 860 255" stroke="#292e42" stroke-width="1.2"/>
+      <path id="e6" d="M 1110 105 L 1095 250" stroke="#292e42" stroke-width="1.2"/>
+      <path id="e7" d="M 860 255 L 1095 250" stroke="#414868" stroke-width="1.4" class="flow-edge"/>
+      <path id="e8" d="M 835 105 L 1110 105" stroke="#292e42" stroke-width="1.2" stroke-dasharray="3 6"/>
+
+      <!-- Glowing Data Packets Traveling Along Network Paths -->
+      <circle r="3.5" fill="#7dcfff" filter="url(#glowFilter)">
+        <animateMotion dur="2.2s" repeatCount="indefinite" path="M 835 105 L 965 165 L 1110 105"/>
+      </circle>
+      <circle r="3.5" fill="#9ece6a" filter="url(#glowFilter)">
+        <animateMotion dur="2.8s" repeatCount="indefinite" path="M 860 255 L 965 165 L 1095 250"/>
+      </circle>
+      <circle r="3" fill="#f7768e" filter="url(#glowFilter)">
+        <animateMotion dur="3.1s" repeatCount="indefinite" path="M 1095 250 L 860 255 L 835 105"/>
+      </circle>
+      <circle r="3" fill="#bb9af7" filter="url(#glowFilter)">
+        <animateMotion dur="2.5s" repeatCount="indefinite" path="M 1110 105 L 965 165 L 860 255"/>
+      </circle>
+
+      <!-- Nodes -->
+      <circle cx="835" cy="105" r="8" fill="#1a1b26" stroke="#7aa2f7" stroke-width="2.5"/>
+      <circle cx="1110" cy="105" r="8" fill="#1a1b26" stroke="#7dcfff" stroke-width="2.5"/>
+      <circle cx="860" cy="255" r="8" fill="#1a1b26" stroke="#9ece6a" stroke-width="2.5"/>
+      <circle cx="1095" cy="250" r="8.5" fill="#1a1b26" stroke="#f7768e" stroke-width="2.5"/>
+
+      <!-- Central Hub Node -->
+      <circle cx="965" cy="165" r="14" fill="#1a1b26" stroke="#bb9af7" stroke-width="3" filter="url(#glowFilter)">
+        <animate attributeName="r" values="13;15.5;13" dur="2.4s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="965" cy="165" r="5" fill="#bb9af7"/>
+
+      <!-- Node Labels -->
+      <text x="812" y="88" fill="#7aa2f7" font-family="JetBrains Mono, Consolas, monospace" font-size="11">AI AGENT</text>
+      <text x="1082" y="88" fill="#7dcfff" font-family="JetBrains Mono, Consolas, monospace" font-size="11">WEB 3D</text>
+      <text x="820" y="280" fill="#9ece6a" font-family="JetBrains Mono, Consolas, monospace" font-size="11">DIGITAL TWIN</text>
+      <text x="1064" y="276" fill="#f7768e" font-family="JetBrains Mono, Consolas, monospace" font-size="11">CLOUD/EDGE</text>
+    </g>
+
+    <!-- Main Hero Typography (Left Side) -->
+    <text x="48" y="136" fill="#c0caf5" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="58" font-weight="800" letter-spacing="2">
+      JHONATAN
+    </text>
+
+    <!-- Animated Neon Underline -->
+    <rect x="48" y="150" width="210" height="4" rx="2" fill="url(#neonBar)"/>
+    <rect x="48" y="150" width="52" height="4" rx="2" fill="#ffffff" opacity="0.65">
+      <animate attributeName="x" values="48;206;48" dur="3.4s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Role Subtitle with Blinking Terminal Cursor -->
+    <text x="48" y="192" fill="#7aa2f7" font-family="JetBrains Mono, Consolas, monospace" font-size="22" font-weight="600">
+      &gt; Software &amp; AI Engineer
+    </text>
+    <rect x="372" y="173" width="11" height="22" rx="1.5" fill="#bb9af7" class="cursor"/>
+
+    <text x="48" y="218" fill="#a9b1d6" font-family="JetBrains Mono, Consolas, monospace" font-size="13.5">
+      Offline-First Intelligence · Industrial Digital Twins · Full Stack &amp; 3D
+    </text>
+
+    <!-- Floating Animated Pills -->
+    <g font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="600">
+      <g class="pill1">
+        <rect x="48" y="242" width="192" height="34" rx="8" fill="#1f2335" stroke="#7aa2f7" stroke-opacity="0.55"/>
+        <circle cx="66" cy="259" r="3.5" fill="#bb9af7"/>
+        <text x="79" y="264" fill="#c0caf5">Offline AI Agents</text>
+      </g>
+      <g class="pill2">
+        <rect x="254" y="242" width="166" height="34" rx="8" fill="#1f2335" stroke="#9ece6a" stroke-opacity="0.55"/>
+        <circle cx="272" cy="259" r="3.5" fill="#9ece6a"/>
+        <text x="285" y="264" fill="#c0caf5">Digital Twins</text>
+      </g>
+      <g class="pill3">
+        <rect x="434" y="242" width="212" height="34" rx="8" fill="#1f2335" stroke="#7dcfff" stroke-opacity="0.55"/>
+        <circle cx="452" cy="259" r="3.5" fill="#7dcfff"/>
+        <text x="465" y="264" fill="#c0caf5">Full Stack &amp; 3D Web</text>
+      </g>
+    </g>
+
+    <!-- Subtle Floating Ambient Particles -->
+    <circle cx="715" cy="70" r="2" fill="#7aa2f7" opacity="0.5">
+      <animate attributeName="cy" values="70;52;70" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.2;0.8;0.2" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="755" cy="220" r="2.5" fill="#bb9af7" opacity="0.45">
+      <animate attributeName="cy" values="220;198;220" dur="5.2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.15;0.75;0.15" dur="5.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="690" cy="270" r="2" fill="#9ece6a" opacity="0.45">
+      <animate attributeName="cy" values="270;252;270" dur="3.8s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Outer Border -->
+    <rect x="1" y="1" width="1198" height="318" rx="17" stroke="#292e42" stroke-width="2"/>
+  </g>
+</svg>
