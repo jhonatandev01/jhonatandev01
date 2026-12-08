@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="120" viewBox="0 0 960 120" role="img">
     <rect width="960" height="120" rx="12" fill="#1a1b26" stroke="#414868"/>
     <text x="36" y="51" fill="#bb9af7" font-size="15">ENGINEERING NOTE</text>
-    <text x="36" y="83" fill="#c0caf5" font-size="20">Make complexity legible; make failure visible.</text>
+    <text x="36" y="83" fill="#c0caf5" font-size="20">Reliable software is a habit, not a feature.</text>
   </svg>
